@@ -17,7 +17,7 @@ async function validateAndSubmit(application: any, client: RentEngineApiClient, 
     const validationResult = ApplicationRequestSchema.safeParse(application);
     if (!validationResult.success) {
       console.log('❌ Validation failed:');
-      validationResult.error.errors.forEach(error => {
+      validationResult.error.issues.forEach(error => {
         console.log(`   - ${error.path.join('.')}: ${error.message}`);
       });
       return;
