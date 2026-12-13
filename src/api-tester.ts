@@ -32,7 +32,7 @@ class ApiTester {
           payloadName,
           payload,
           response: null,
-          validationErrors: validationResult.error.errors.map(e => e.message),
+          validationErrors: validationResult.error.issues.map(e => e.message),
           success: false,
           duration: Date.now() - startTime,
         };
